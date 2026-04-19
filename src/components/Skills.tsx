@@ -2,7 +2,7 @@ import { useState } from "react";
 
 type Skill = { name: string; logo: string };
 
-// Using simpleicons.org CDN — colored brand logos that work on both themes.
+// Using simpleicons.org CDN, colored brand logos that work on both themes.
 // Square-shaped logos only (no rectangular wordmarks).
 const SI = (slug: string, color: string) => `https://cdn.simpleicons.org/${slug}/${color}`;
 
@@ -58,7 +58,7 @@ export function Skills() {
     <section id="skills" className="relative py-28">
       <div className="container mx-auto px-4">
         <SectionHeading
-          kicker="02 — Skills"
+          kicker="02, Skills"
           title="Tools I reach for"
           sub="Languages, frameworks and platforms I&apos;ve shipped real production code with."
         />

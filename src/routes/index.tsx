@@ -12,13 +12,13 @@ import { Contact, Footer } from "@/components/Contact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "T Jay Arada — Senior Software Engineer" },
+      { title: "T Jay Arada, Senior Software Engineer" },
       {
         name: "description",
         content:
           "Senior full-stack engineer with 9+ years across fintech, digital health, e-commerce and B2B SaaS. Open to U.S. remote roles (EST/CST overlap).",
       },
-      { property: "og:title", content: "T Jay Arada — Senior Software Engineer" },
+      { property: "og:title", content: "T Jay Arada, Senior Software Engineer" },
       {
         property: "og:description",
         content:

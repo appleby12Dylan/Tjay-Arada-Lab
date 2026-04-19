@@ -27,7 +27,7 @@ export function Hero() {
             </div>
 
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              I build, ship and architect production systems end-to-end — from React UIs and
+              I build, ship and architect production systems end-to-end, from React UIs and
               distributed backends to the deployment pipelines that carry them. Close to a decade
               across <span className="text-foreground">fintech, digital health, e-commerce</span>{" "}
               and <span className="text-foreground">B2B SaaS</span>.

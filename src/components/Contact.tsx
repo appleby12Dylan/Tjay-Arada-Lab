@@ -21,7 +21,7 @@ export function Contact() {
     // email infrastructure is enabled this can be swapped for a server send.
     const subject = encodeURIComponent(`Portfolio contact from ${form.name}`);
     const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || "—"}\n\nMessage:\n${form.message}`,
+      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || "-"}\n\nMessage:\n${form.message}`,
     );
     const mailto = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
 
@@ -40,13 +40,13 @@ export function Contact() {
     <section id="contact" className="relative py-28">
       <div className="container mx-auto px-4">
         <SectionHeading
-          kicker="05 — Contact"
+          kicker="05, Contact"
           title="Let&apos;s build something solid"
           sub="Open to senior full-stack roles with U.S. teams. Comfortable on EST/CST overlap."
         />
 
         <div className="mx-auto mt-12 grid max-w-6xl gap-6 lg:grid-cols-2">
-          {/* LEFT — info */}
+          {/* LEFT, info */}
           <div className="glass flex flex-col rounded-2xl p-7">
             <div>
               <h3 className="font-display text-xl font-semibold">Reach me directly</h3>
@@ -73,12 +73,12 @@ export function Contact() {
             </div>
           </div>
 
-          {/* RIGHT — form */}
+          {/* RIGHT, form */}
           <form onSubmit={submit} className="glass flex flex-col rounded-2xl p-7">
             <div>
               <h3 className="font-display text-xl font-semibold">Send a message</h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Drop the details — I&apos;ll get back to you within one working day.
+                Drop the details, I&apos;ll get back to you within one working day.
               </p>
             </div>
 
@@ -141,7 +141,7 @@ export function Contact() {
 
             {status === "sent" && (
               <p className="mt-3 inline-flex items-center gap-2 text-sm text-accent">
-                <CheckCircle2 className="h-4 w-4" /> Your mail client opened — hit send to deliver.
+                <CheckCircle2 className="h-4 w-4" /> Your mail client opened, hit send to deliver.
               </p>
             )}
             {status === "error" && (
@@ -228,7 +228,7 @@ export function Footer() {
     <footer className="relative border-t border-border/40 py-8">
       <div className="container mx-auto px-4 text-center">
         <p className="font-mono text-xs text-muted-foreground">
-          © {new Date().getFullYear()} T Jay Arada — Built with care, shipped with intent.
+          © {new Date().getFullYear()} T Jay Arada, Built with care, shipped with intent.
         </p>
       </div>
     </footer>
