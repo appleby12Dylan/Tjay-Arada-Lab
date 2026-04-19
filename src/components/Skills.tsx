@@ -1,90 +1,76 @@
 import { useState } from "react";
 
-type Skill = { name: string; logo: string };
-
-// Using simpleicons.org CDN, colored brand logos that work on both themes.
-// Square-shaped logos only (no rectangular wordmarks).
-const SI = (slug: string, color: string) => `https://cdn.simpleicons.org/${slug}/${color}`;
-
-const SKILLS: Skill[] = [
-  { name: "JavaScript", logo: SI("javascript", "F7DF1E") },
-  { name: "TypeScript", logo: SI("typescript", "3178C6") },
-  { name: "Node.js", logo: SI("nodedotjs", "5FA04E") },
-  { name: "Python", logo: SI("python", "3776AB") },
-  { name: "Ruby", logo: SI("ruby", "CC342D") },
-  { name: "Ruby on Rails", logo: SI("rubyonrails", "D30001") },
-  { name: "PHP", logo: SI("php", "777BB4") },
-  { name: "Java", logo: SI("openjdk", "ED8B00") },
-  { name: "C#", logo: SI("csharp", "512BD4") },
-  { name: "Go", logo: SI("go", "00ADD8") },
-  { name: "SQL", logo: SI("mysql", "4479A1") },
-  { name: "React", logo: SI("react", "61DAFB") },
-  { name: "Next.js", logo: SI("nextdotjs", "000000") },
-  { name: "NestJS", logo: SI("nestjs", "E0234E") },
-  { name: "Nuxt.js", logo: SI("nuxt", "00DC82") },
-  { name: "Django", logo: SI("django", "092E20") },
-  { name: ".NET", logo: SI("dotnet", "512BD4") },
-  { name: "ASP.NET", logo: SI("dotnet", "5C2D91") },
-  { name: "Angular", logo: SI("angular", "DD0031") },
-  { name: "Vue.js", logo: SI("vuedotjs", "4FC08D") },
-  { name: "Tailwind CSS", logo: SI("tailwindcss", "06B6D4") },
-  { name: "React Native", logo: SI("react", "61DAFB") },
-  { name: "Laravel", logo: SI("laravel", "FF2D20") },
-  { name: "GraphQL", logo: SI("graphql", "E10098") },
-  { name: "PostgreSQL", logo: SI("postgresql", "4169E1") },
-  { name: "MySQL", logo: SI("mysql", "4479A1") },
-  { name: "MongoDB", logo: SI("mongodb", "47A248") },
-  { name: "SQLite", logo: SI("sqlite", "003B57") },
-  { name: "WordPress", logo: SI("wordpress", "21759B") },
-  { name: "AWS", logo: SI("amazonwebservices", "FF9900") },
-  { name: "Azure", logo: SI("microsoftazure", "0078D4") },
-  { name: "GCP", logo: SI("googlecloud", "4285F4") },
-  { name: "Docker", logo: SI("docker", "2496ED") },
-  { name: "Kubernetes", logo: SI("kubernetes", "326CE5") },
-  { name: "Terraform", logo: SI("terraform", "7B42BC") },
-  { name: "Ionic", logo: SI("ionic", "3880FF") },
-  { name: "Flutter", logo: SI("flutter", "02569B") },
-  { name: "GitHub", logo: SI("github", "181717") },
-  { name: "Slack", logo: SI("slack", "4A154B") },
-  { name: "Jira", logo: SI("jira", "0052CC") },
-  { name: "Notion", logo: SI("notion", "000000") },
-  { name: "Figma", logo: SI("figma", "F24E1E") },
+const skills = [
+  { name: "JavaScript", icon: "javascript/javascript-original" },
+  { name: "TypeScript", icon: "typescript/typescript-original" },
+  { name: "Node.js", icon: "nodejs/nodejs-original" },
+  { name: "Python", icon: "python/python-original" },
+  { name: "Ruby", icon: "ruby/ruby-original" },
+  { name: "Ruby on Rails", icon: "rails/rails-plain" },
+  { name: "PHP", icon: "php/php-original" },
+  { name: "Java", icon: "java/java-original" },
+  { name: "C#", icon: "csharp/csharp-original" },
+  { name: "Go", icon: "go/go-original-wordmark" },
+  { name: "SQL", icon: "azuresqldatabase/azuresqldatabase-original" },
+  { name: "React", icon: "react/react-original" },
+  { name: "Next.js", icon: "nextjs/nextjs-original" },
+  { name: "NestJS", icon: "nestjs/nestjs-original" },
+  { name: "Nuxt.js", icon: "nuxtjs/nuxtjs-original" },
+  { name: "Django", icon: "django/django-plain" },
+  { name: ".NET", icon: "dotnetcore/dotnetcore-original" },
+  { name: "ASP.NET", icon: "dot-net/dot-net-original" },
+  { name: "Angular", icon: "angular/angular-original" },
+  { name: "Vue.js", icon: "vuejs/vuejs-original" },
+  { name: "Tailwind CSS", icon: "tailwindcss/tailwindcss-original" },
+  { name: "React Native", icon: "react/react-original" },
+  { name: "Laravel", icon: "laravel/laravel-original" },
+  { name: "GraphQL", icon: "graphql/graphql-plain" },
+  { name: "PostgreSQL", icon: "postgresql/postgresql-original" },
+  { name: "MySQL", icon: "mysql/mysql-original" },
+  { name: "MongoDB", icon: "mongodb/mongodb-original" },
+  { name: "SQLite", icon: "sqlite/sqlite-original" },
+  { name: "WordPress", icon: "wordpress/wordpress-plain" },
+  { name: "AWS", icon: "amazonwebservices/amazonwebservices-plain-wordmark" },
+  { name: "Azure", icon: "azure/azure-original" },
+  { name: "GCP", icon: "googlecloud/googlecloud-original" },
+  { name: "Docker", icon: "docker/docker-original" },
+  { name: "Kubernetes", icon: "kubernetes/kubernetes-original" },
+  { name: "Terraform", icon: "terraform/terraform-original" },
+  { name: "Ionic", icon: "ionic/ionic-original" },
+  { name: "Flutter", icon: "flutter/flutter-original" },
+  { name: "GitHub", icon: "github/github-original" },
+  { name: "Slack", icon: "slack/slack-original" },
+  { name: "Jira", icon: "jira/jira-original" },
+  { name: "Figma", icon: "figma/figma-original" },
+  { name: "Notion", icon: "notion/notion-original" },
 ];
 
-export function Skills() {
-  const [hovered, setHovered] = useState<string | null>(null);
+const DEVICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
 
+export function Skills() {
   return (
-    <section id="skills" className="relative py-28">
+    <section id="skills" className="relative py-28 z-10">
       <div className="container mx-auto px-4">
         <SectionHeading
           kicker="02, Skills"
           title="Tools I reach for"
-          sub="Languages, frameworks and platforms I&apos;ve shipped real production code with."
+          sub="Languages, frameworks and platforms I've shipped real production code with."
         />
 
-        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-4 gap-3 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8">
-          {SKILLS.map((s) => (
-            <div
-              key={s.name}
-              className="relative"
-              onMouseEnter={() => setHovered(s.name)}
-              onMouseLeave={() => setHovered(null)}
-            >
-              <div className="glass group relative flex aspect-square items-center justify-center rounded-xl p-3 transition-all hover:scale-[1.06] hover:border-primary/50 hover:shadow-lg">
+        <div className="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
+          {skills.map((skill) => (
+            <div key={skill.name} className="skill-card relative group">
+              {/* Tooltip - appears on the left */}
+              <span className="skill-tooltip">{skill.name}</span>
+
+              <div className="w-14 h-14 rounded-xl bg-skill-icon-bg flex items-center justify-center p-2.5 border border-border shadow-sm group-hover:border-primary/50 group-hover:shadow-md group-hover:shadow-primary/10 transition-all duration-200 cursor-default">
                 <img
-                  src={s.logo}
-                  alt={s.name}
+                  src={`${DEVICON_BASE}/${skill.icon}.svg`}
+                  alt={skill.name}
+                  className="w-full h-full object-contain"
                   loading="lazy"
-                  className="h-full w-full object-contain"
                 />
               </div>
-              {hovered === s.name && (
-                <div className="pointer-events-none absolute right-full top-1/2 z-20 mr-3 -translate-y-1/2 whitespace-nowrap rounded-lg border border-border bg-popover px-3 py-1.5 text-xs font-medium text-popover-foreground shadow-lg">
-                  {s.name}
-                  <span className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-popover" />
-                </div>
-              )}
             </div>
           ))}
         </div>
