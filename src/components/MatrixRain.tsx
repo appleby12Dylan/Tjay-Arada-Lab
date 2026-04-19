@@ -19,7 +19,7 @@ export function MatrixRain() {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    const glyphs = "01ABCDEF{}<>/\\=+*&|%$#@?!アカサタナハマヤラワン".split("");
+    const glyphs = "0123456789abcdefABCDEF".split("");
     const fontSize = 16;
 
     type Drop = { x: number; y: number; speed: number; layer: 0 | 1 | 2; trail: string[] };

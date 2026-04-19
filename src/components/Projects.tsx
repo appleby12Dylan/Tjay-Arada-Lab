@@ -52,7 +52,7 @@ const PROJECTS: Project[] = [
     url: "https://dxc.com",
     image: imgInsurance,
     category: "enterprise",
-    desc: "Replaced legacy JSP screens with React in shadow mode — matched baseline error rates within 1%.",
+    desc: "Replaced legacy JSP screens with React in shadow mode, matched baseline error rates within 1%.",
     tags: ["React", "Java", "AWS"],
   },
   {
@@ -64,14 +64,14 @@ const PROJECTS: Project[] = [
     desc: "Decomposed Java monoliths into bounded-context services on AWS with feature-flagged traffic shifting.",
     tags: ["Terraform", "EKS", "OpenTelemetry"],
   },
-  // White Cloak — fintech first then healthcare
+  // White Cloak, fintech first then healthcare
   {
     title: "UnionBank Payment Transactions",
     owner: "White Cloak · UnionBank",
     url: "https://unionbankph.com",
     image: imgUnionbank,
     category: "fintech",
-    desc: "Idempotent PESONet/InstaPay transfer layer — every retry returned the original outcome safely.",
+    desc: "Idempotent PESONet/InstaPay transfer layer, every retry returned the original outcome safely.",
     tags: ["Laravel", "PostgreSQL", "Redis"],
   },
   {
@@ -126,7 +126,7 @@ const PROJECTS: Project[] = [
     url: "https://lazada.com.ph",
     image: imgCloud,
     category: "ecommerce",
-    desc: "MySQL-backed flag system cached in Redis (60s TTL) — disable hot features without redeploy.",
+    desc: "MySQL-backed flag system cached in Redis (60s TTL), disable hot features without redeploy.",
     tags: ["MySQL", "Redis", "PHP"],
   },
 ];
@@ -154,7 +154,7 @@ export function Projects() {
     <section id="projects" className="relative py-28">
       <div className="container mx-auto px-4">
         <SectionHeading
-          kicker="03 — Projects"
+          kicker="03, Projects"
           title="Things I&apos;ve built in production"
           sub="Real systems shipped to real users in regulated industries."
         />

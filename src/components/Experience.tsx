@@ -19,7 +19,7 @@ const roles: Role[] = [
     period: "Oct 2024 – Present",
     location: "Remote · Distributed (US/AU)",
     blurb:
-      "Owning the work-item engine — React optimistic updates, the Laravel state machine, the Postgres check constraints, the SQS FIFO webhook pipeline. Every meaningful feature ships behind a LaunchDarkly flag, every consequential decision lands as an ADR a teammate in Sydney can act on by morning.",
+      "Owning the work-item engine, React optimistic updates, the Laravel state machine, the Postgres check constraints, the SQS FIFO webhook pipeline. Every meaningful feature ships behind a LaunchDarkly flag, every consequential decision lands as an ADR a teammate in Sydney can act on by morning.",
   },
   {
     company: "DXC Technology Philippines",
@@ -37,7 +37,7 @@ const roles: Role[] = [
     period: "Jan 2019 – May 2022",
     location: "Manila, PH",
     blurb:
-      "Built UnionBank&apos;s payment transaction layer — idempotent from line one, full saga pattern across debit / clearing / credit, six-state status UI replacing a binary spinner. Migrated a national telemedicine platform from Pusher to a self-hosted Socket.io cluster in 72 hours during the COVID quarantine surge without dropping a single live consultation.",
+      "Built UnionBank&apos;s payment transaction layer, idempotent from line one, full saga pattern across debit / clearing / credit, six-state status UI replacing a binary spinner. Migrated a national telemedicine platform from Pusher to a self-hosted Socket.io cluster in 72 hours during the COVID quarantine surge without dropping a single live consultation.",
   },
   {
     company: "Lazada Philippines",
@@ -46,7 +46,7 @@ const roles: Role[] = [
     period: "Oct 2015 – Dec 2018",
     location: "Manila, PH",
     blurb:
-      "Killed the inventory race condition flagged in the 11.11 post-mortem by replacing FOR UPDATE row locks with an atomic Redis Lua decrement. Hardened checkout under flash-sale load — 500ms timeout budget on fraud scoring, async Beanstalkd queues for audit and notifications, MySQL read replicas to take pressure off the primary.",
+      "Killed the inventory race condition flagged in the 11.11 post-mortem by replacing FOR UPDATE row locks with an atomic Redis Lua decrement. Hardened checkout under flash-sale load, 500ms timeout budget on fraud scoring, async Beanstalkd queues for audit and notifications, MySQL read replicas to take pressure off the primary.",
   },
 ];
 
@@ -55,7 +55,7 @@ export function Experience() {
     <section id="experience" className="relative py-28">
       <div className="container mx-auto px-4">
         <SectionHeading
-          kicker="04 — Experience"
+          kicker="04, Experience"
           title="Where I&apos;ve shipped"
           sub="Almost a decade across e-commerce, fintech, digital health and B2B SaaS."
         />
