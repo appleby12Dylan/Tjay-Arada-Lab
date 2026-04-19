@@ -22,7 +22,7 @@ export function MatrixRain() {
     const glyphs = "0123456789abcdefABCDEF".split("");
     const fontSize = 16;
 
-    type Drop = { x: number; y: number; speed: number; layer: 0 | 1 | 2; trail: string[] };
+    type Drop = { x: number; y: number; speed: number; layer: 0 | 1 | 2; trail: string[]; lastStep: number; stepInterval: number };
     let drops: Drop[] = [];
     let width = 0;
     let height = 0;
@@ -71,12 +71,15 @@ export function MatrixRain() {
       drops = [];
       for (let i = 0; i < cols; i++) {
         const layer = (Math.random() < 0.5 ? 0 : Math.random() < 0.7 ? 1 : 2) as 0 | 1 | 2;
+        const speed = layer === 0 ? 30 + Math.random() * 30 : layer === 1 ? 60 + Math.random() * 40 : 100 + Math.random() * 60;
         drops.push({
           x: i * fontSize,
           y: Math.random() * -height,
-          speed: layer === 0 ? 30 + Math.random() * 30 : layer === 1 ? 60 + Math.random() * 40 : 100 + Math.random() * 60,
+          speed,
           layer,
           trail: [],
+          lastStep: 0,
+          stepInterval: fontSize / speed,
         });
       }
     };
@@ -148,6 +151,7 @@ export function MatrixRain() {
 
       for (const d of drops) {
         d.y += d.speed * dt;
+        d.lastStep += dt;
 
         // Pick colors per layer/parity
         const useBlue = (Math.floor(d.x / fontSize) % 3) === 0;
@@ -155,9 +159,14 @@ export function MatrixRain() {
         const trailColor = useBlue ? p.trailBlue : p.trailGreen;
         const dimColor = useBlue ? p.dimBlue : p.dimGreen;
 
-        const char = glyphs[Math.floor(Math.random() * glyphs.length)];
-        d.trail.unshift(char);
-        if (d.trail.length > (d.layer === 2 ? 12 : d.layer === 1 ? 18 : 26)) d.trail.pop();
+        // Only push a NEW glyph when the drop has advanced one full row.
+        // Existing trail glyphs stay fixed so they remain readable as they fall.
+        if (d.trail.length === 0 || d.lastStep >= d.stepInterval) {
+          const char = glyphs[Math.floor(Math.random() * glyphs.length)];
+          d.trail.unshift(char);
+          d.lastStep = 0;
+          if (d.trail.length > (d.layer === 2 ? 12 : d.layer === 1 ? 18 : 26)) d.trail.pop();
+        }
 
         // Draw trail
         for (let i = d.trail.length - 1; i >= 0; i--) {
@@ -187,6 +196,8 @@ export function MatrixRain() {
           d.y = -Math.random() * 200;
           d.trail = [];
           d.speed = d.layer === 0 ? 30 + Math.random() * 30 : d.layer === 1 ? 60 + Math.random() * 40 : 100 + Math.random() * 60;
+          d.stepInterval = fontSize / d.speed;
+          d.lastStep = 0;
         }
       }
 
